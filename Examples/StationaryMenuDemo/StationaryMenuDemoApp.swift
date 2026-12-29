@@ -25,7 +25,14 @@ private struct MenuComparison: View {
                 symbolMenu("Stationary", stationary: true)
             }
 
-            colorRow
+            VStack(spacing: 12) {
+                colorRow("Default", stationary: false)
+                colorRow("Stationary", stationary: true)
+
+                Text("Tap anywhere on the Stationary row.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
         }
         .padding(24)
         .frame(maxWidth: 440)
@@ -60,30 +67,24 @@ private struct MenuComparison: View {
         .frame(maxWidth: .infinity)
     }
 
-    private var colorRow: some View {
-        VStack(spacing: 10) {
-            HStack {
-                Label("Color", systemImage: "paintpalette.fill")
-                Spacer()
-                Picker("Color", selection: $color) {
-                    ForEach(MenuColor.allCases, id: \.self) { option in
-                        Text(option.rawValue).tag(option)
-                    }
+    private func colorRow(_ title: String, stationary: Bool) -> some View {
+        HStack {
+            Label(title, systemImage: "paintpalette.fill")
+            Spacer()
+            Picker("\(title) color", selection: $color) {
+                ForEach(MenuColor.allCases, id: \.self) { option in
+                    Text(option.rawValue).tag(option)
                 }
-                .labelsHidden()
-                .pickerStyle(.menu)
-                .stationaryMenu()
             }
-            .tint(color.tint)
-            .padding(.horizontal, 20)
-            .frame(minHeight: 60)
-            .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 20))
-            .menuActivationArea()
-
-            Text("Tap anywhere on the row.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+            .labelsHidden()
+            .pickerStyle(.menu)
+            .stationaryMenu(stationary)
         }
+        .tint(color.tint)
+        .padding(.horizontal, 20)
+        .frame(minHeight: 60)
+        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 20))
+        .menuActivationArea(stationary)
     }
 }
 
